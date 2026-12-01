@@ -17,15 +17,15 @@ Enter the project directory and activate the environment:
 
 ```bash
 cd my-c-test
-direnv allow
+direnv allow  # omit if whitelisted in direnv.toml, or run: nix develop
 ```
 
 ## Available Templates
 
 | Template  | Description                                                                                              | Guide                   |
 | :-------- | :------------------------------------------------------------------------------------------------------- | :---------------------- |
-| `c-clang` | C (Clang) playground with Ceedling 1.2.2 (Unity + CMock), `clang` 23, `lldb`/`gdb`, `just`, and `clangd` | [C (Clang)](./c/clang/) |
-| `c-gcc`   | C (GCC) playground with Ceedling 1.2.2 (Unity + CMock), `gcc` 16, `gdb`, `just`, and `clangd`            | [C (GCC)](./c/gcc/)     |
+| `c-clang` | C (Clang) playground with Ceedling 1.2.x (Unity + CMock), `clang` 23, `lldb`/`gdb`, `just`, and `clangd` | [C (Clang)](./c/clang/) |
+| `c-gcc`   | C (GCC) playground with Ceedling 1.2.x (Unity + CMock), `gcc` 16, `gdb`, `just`, and `clangd`            | [C (GCC)](./c/gcc/)     |
 
 ## Why `nixos-unstable`?
 
@@ -40,7 +40,7 @@ Both the root flake and individual templates intentionally track `nixpkgs/nixos-
 Use `just` from the repository root for common local tasks (`just --list` for all recipes):
 
 - `just format` — format Markdown, Nix, and `justfile`s via `treefmt-nix`
-- `just check` — run `nix flake check` and `nix flake show --all-systems` across the root and all templates
+- `just check` — verify formatting (`nix fmt -- --fail-on-change`) and evaluate root + template flakes across all systems (`nix flake check --no-build --all-systems` and `nix flake show --all-systems`)
 - `just test` — smoke-test `c/clang` and `c/gcc` inside their `nix develop` shells
 - `just update-flakes` — update root and template `flake.lock` files
 
