@@ -17,25 +17,25 @@ All automation workflows live in `.github/workflows/` and run on `ubuntu-latest`
 ## 1. PR Checks (`ci.yml`)
 
 1. Runs `nix flake show --all-systems` on the root flake.
-2. Runs `nix flake check` to verify formatting (`treefmt-nix`: `prettier` for Markdown, `nixfmt`, `deadnix`, and `statix`).
+2. Runs `nix flake check` to verify formatting (`treefmt-nix`: `prettier` for Markdown, `nixfmt`, `deadnix`, `statix`, and `just`).
 3. Evaluates `nix flake show --all-systems` on every template (`*/flake.nix` and `*/*/flake.nix`).
 4. Executes `just run` in `c/clang/` and `c/gcc/` inside their respective `nix develop` shells.
 
 ## 2. Patch & Lockfile Updates (`update-dependency.yml`)
 
-1. Runs `nix flake update` on every template flake (`*/flake.nix`, `*/*/flake.nix`).
+1. Runs `nix flake update` on the root flake and every template flake (`*/flake.nix`, `*/*/flake.nix`).
 2. Runs `just update-gems` on every template containing a `Gemfile` (`*/Gemfile`, `*/*/Gemfile`). Because `Gemfile` pins `~> <major>.<minor>.<patch>` (e.g. `~> 1.2.2`), Bundler only applies **patch** updates (`>= 1.2.2, < 1.3.0`) and preserves `aarch64-linux`, `arm64-darwin`, `ruby`, and `x86_64-linux` under `PLATFORMS`.
 3. Verifies `nix flake show --all-systems` and runs `just run` + `just clean` on `c/clang` and `c/gcc`.
-4. Opens a PR on `chore/update-dependencies` and enables `--auto --squash --delete-branch`.
+4. Opens a PR on `chore/update-dependencies` using `secrets.AUTO_PAT` (so GitHub triggers `ci.yml` on the bot-created PR, which the default `GITHUB_TOKEN` suppresses) and enables `--auto --squash --delete-branch`.
 
 ## 3. Major & Minor Version Checks (`update-dependency-major-minor-version.yml`)
 
 Runs 1 hour after `update-dependency.yml` (Mondays 10:00 UTC) so `flake.lock` is already fresh:
 
-1. **Ceedling (`MAJOR.MINOR`)**: Queries `https://rubygems.org/api/v1/versions/ceedling/latest.json`. If `latest` has a newer `MAJOR.MINOR` than `c/clang/Gemfile` or `c/gcc/Gemfile`, updates the `~> <latest>` constraint and runs `just update-gems`.
-2. **Compilers (`Clang` / `GCC` major)**: Evaluates `c/clang`'s `nixpkgs` for the newest `llvmPackages_<N>` and `gcc<N>Stdenv`. If newer than the pinned versions in `c/clang/flake.nix` or `c/gcc/flake.nix`, updates the Nix expressions and docs (`README.md`, `c/README.md`, `docs/c/clang.md`, `docs/c/gcc.md`).
-3. Verifies `nix flake show --all-systems` and runs `just run` + `just clean` on `c/clang` and `c/gcc`.
-4. Opens a PR on `chore/update-dependency-major-minor-version` **without auto-merge**.
+1. **Ceedling (`MAJOR.MINOR`)**: Queries `https://rubygems.org/api/v1/versions/ceedling/latest.json`. If `latest` has a newer `MAJOR.MINOR` than `c/clang/Gemfile` or `c/gcc/Gemfile`, updates the `~> <latest>` constraint and doc version references (`README.md`, `c/README.md`, `docs/index.md`, `docs/c/clang.md`, `docs/c/gcc.md`), then runs `just update-gems`.
+2. **Compilers (`Clang` / `GCC` major)**: Evaluates `c/clang`'s `nixpkgs` for the newest `llvmPackages_<N>` and `gcc<N>Stdenv`. If newer than the pinned versions in `c/clang/flake.nix` or `c/gcc/flake.nix`, updates the Nix expressions and docs (`README.md`, `c/README.md`, `docs/index.md`, `docs/c/clang.md`, `docs/c/gcc.md`).
+3. Runs `nix fmt`, verifies `nix flake check` and `nix flake show --all-systems`, and runs `just run` + `just clean` on `c/clang` and `c/gcc`.
+4. Opens a PR on `chore/update-dependency-major-minor-version` using `secrets.AUTO_PAT` **without auto-merge**.
 
 ### Manual Review Checklist (Before Merging Major/Minor PRs)
 
