@@ -142,6 +142,10 @@ export default defineConfig({
                 items: [
                   { label: "Secrets Management", slug: "nix-config/secrets" },
                   {
+                    label: "SSH Bastion & ProxyJump",
+                    slug: "nix-config/ssh-bastion",
+                  },
+                  {
                     label: "Managing Desktop Entries",
                     slug: "nix-config/desktop-entries",
                   },
