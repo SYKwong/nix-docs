@@ -22,10 +22,11 @@ direnv allow  # omit if whitelisted in direnv.toml, or run: nix develop
 
 ## Available Templates
 
-| Template  | Description                                                                                              | Guide                   |
-| :-------- | :------------------------------------------------------------------------------------------------------- | :---------------------- |
-| `c-clang` | C (Clang) playground with Ceedling 1.2.x (Unity + CMock), `clang` 23, `lldb`/`gdb`, `just`, and `clangd` | [C (Clang)](./c/clang/) |
-| `c-gcc`   | C (GCC) playground with Ceedling 1.2.x (Unity + CMock), `gcc` 16, `gdb`, `just`, and `clangd`            | [C (GCC)](./c/gcc/)     |
+| Template   | Description                                                                                               | Guide                   |
+| :--------- | :-------------------------------------------------------------------------------------------------------- | :---------------------- |
+| `c-clang`  | C (Clang) playground with Ceedling 1.2.x (Unity + CMock), `clang` 23, `lldb`/`gdb`, `just`, and `clangd`  | [C (Clang)](./c/clang/) |
+| `c-gcc`    | C (GCC) playground with Ceedling 1.2.x (Unity + CMock), `gcc` 16, `gdb`, `just`, and `clangd`             | [C (GCC)](./c/gcc/)     |
+| `openscad` | OpenSCAD (Manifold) parametric 3D CAD project with `openscad-unstable`, `just`, and headless PNG previews | [OpenSCAD](./openscad/) |
 
 ## Why `nixos-unstable`?
 
@@ -41,7 +42,7 @@ Use `just` from the repository root for common local tasks (`just --list` for al
 
 - `just format` — format Markdown, Nix, and `justfile`s via `treefmt-nix`
 - `just check` — verify formatting (`nix fmt -- --fail-on-change`) and evaluate root + template flakes across all systems (`nix flake check --no-build --all-systems` and `nix flake show --all-systems`)
-- `just test` — smoke-test `c/clang` and `c/gcc` inside their `nix develop` shells
+- `just test` — smoke-test `c/clang`, `c/gcc`, and `openscad` inside their `nix develop` shells
 - `just update-flakes` — update root and template `flake.lock` files
 
 See [CI & Automation](./ci/) for details on PR checks (`ci.yml`), weekly patch/lockfile auto-updates (`update-dependency.yml`), manual-review major/minor version checks (`update-dependency-major-minor-version.yml`), and docs site sync (`notify-docs.yml`).
