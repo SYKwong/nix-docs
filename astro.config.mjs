@@ -181,6 +181,10 @@ export default defineConfig({
                   },
                 ],
               },
+              {
+                label: "CAD & 3D Printing",
+                items: [{ label: "OpenSCAD", slug: "templates/openscad" }],
+              },
             ],
           },
         ]),
