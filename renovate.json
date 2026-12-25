@@ -25,6 +25,22 @@
       "matchManagers": ["npm"],
       "matchDepTypes": ["overrides"],
       "rangeStrategy": "bump"
+    },
+    {
+      "description": "Automerge high-confidence non-major GitHub Actions updates in a separate PR",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["digest", "patch", "minor"],
+      "matchConfidence": ["high", "very high"],
+      "groupName": "github actions (automerge)",
+      "automerge": true
+    },
+    {
+      "description": "Automerge high-confidence non-major npm updates in a separate PR",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["patch", "minor"],
+      "matchConfidence": ["high", "very high"],
+      "groupName": "npm dependencies (automerge)",
+      "automerge": true
     }
   ]
 }
