@@ -16,6 +16,12 @@
       "matchManagers": ["npm"],
       "matchUpdateTypes": ["patch", "minor"],
       "groupName": "npm dependencies"
+    },
+    {
+      "description": "Bump npm overrides ranges to avoid EOVERRIDE on lockfile-only updates",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["overrides"],
+      "rangeStrategy": "bump"
     }
   ]
 }
