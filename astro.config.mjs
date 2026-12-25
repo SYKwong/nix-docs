@@ -140,6 +140,7 @@ export default defineConfig({
               {
                 label: "Guides & Operations",
                 items: [
+                  { label: "Proxmox VMs", slug: "nix-config/proxmox-vm" },
                   { label: "Secrets Management", slug: "nix-config/secrets" },
                   {
                     label: "SSH Bastion & ProxyJump",
