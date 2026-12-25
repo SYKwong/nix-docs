@@ -52,4 +52,4 @@ just check    # nix flake check + npm run build
 
 Common tasks are also available via [`justfile`](./justfile) (`just --list`): `dev`, `build`, `preview`, `clean`, `sync`, `sync-remote`, `format`, `check`, `audit`, `update-flake`, and `update-npm`.
 
-Upstream-synced directories (`src/content/docs/nix-config/` and `src/content/docs/templates/`) and `package-lock.json` are excluded because they are formatted in their respective source repositories. Weekly workflows keep `flake.lock` (`.github/workflows/update-flake.yml`), in-range npm dependencies (`.github/workflows/update-npm.yml`), and formatting (`.github/workflows/format.yml`) up to date automatically.
+Upstream-synced directories (`src/content/docs/nix-config/` and `src/content/docs/templates/`) and `package-lock.json` are excluded because they are formatted in their respective source repositories. Weekly workflows keep `flake.lock` (`.github/workflows/update-flake.yml`) and formatting (`.github/workflows/format.yml`) up to date automatically, while Mend Renovate (`renovate.json`) manages npm and GitHub Actions updates via PRs verified by `.github/workflows/ci.yml`.
