@@ -16,10 +16,12 @@ All automation workflows live in `.github/workflows/` and run on `ubuntu-latest`
 
 ## 1. PR Checks (`ci.yml`)
 
-1. Runs `nix flake show --all-systems` on the root flake.
-2. Runs `nix flake check` to verify formatting (`treefmt-nix`: `prettier` for Markdown, `nixfmt`, `deadnix`, `statix`, and `just`).
-3. Evaluates `nix flake show --all-systems` on every template (`*/flake.nix` and `*/*/flake.nix`).
-4. Executes `just run` in `c/clang/` and `c/gcc/` inside their respective `nix develop` shells.
+PR checks run inside a single `check` job with built-in path filtering (keeping branch protection green without skipping the workflow):
+
+1. **Path detection (`git diff`):** Computes which checks are needed from the PR's changed files (`workflow_dispatch`, root `flake.nix`/`flake.lock`, and `.github/workflows/ci.yml` run the full suite; non-Nix metadata changes like `renovate.json` skip Nix installation and finish in seconds).
+2. **Root flake (`run_root`):** Runs `nix flake show --all-systems` on the root flake.
+3. **Formatting (`run_fmt`):** Runs `nix flake check` (`treefmt-nix`: `prettier` for Markdown, `nixfmt`, `deadnix`, `statix`, and `just`) whenever `.nix`, `.md`, or `justfile` files change.
+4. **Template checks (`run_clang`, `run_gcc`, `run_openscad`):** For each touched template only, runs `nix flake show --all-systems ./<template>` and its smoke tests inside `nix develop` (`just run` for `c/clang` and `c/gcc`; `just build` + `just preview` for `openscad`).
 
 ## 2. Patch & Lockfile Updates (`update-dependency.yml`)
 
