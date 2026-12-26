@@ -9,15 +9,17 @@
   },
   "packageRules": [
     {
-      "description": "Group non-major GitHub Actions updates",
+      "description": "Group non-major GitHub Actions updates after a 3-day soak",
       "matchManagers": ["github-actions"],
       "matchUpdateTypes": ["digest", "patch", "minor"],
+      "minimumReleaseAge": "3 days",
       "groupName": "github actions"
     },
     {
-      "description": "Group non-major npm updates",
+      "description": "Group non-major npm updates after a 3-day soak",
       "matchManagers": ["npm"],
       "matchUpdateTypes": ["patch", "minor"],
+      "minimumReleaseAge": "3 days",
       "groupName": "npm dependencies"
     },
     {
@@ -25,22 +27,6 @@
       "matchManagers": ["npm"],
       "matchDepTypes": ["overrides"],
       "rangeStrategy": "bump"
-    },
-    {
-      "description": "Automerge high-confidence non-major GitHub Actions updates in a separate PR",
-      "matchManagers": ["github-actions"],
-      "matchUpdateTypes": ["digest", "patch", "minor"],
-      "matchConfidence": ["high", "very high"],
-      "groupName": "github actions (automerge)",
-      "automerge": true
-    },
-    {
-      "description": "Automerge high-confidence non-major npm updates in a separate PR",
-      "matchManagers": ["npm"],
-      "matchUpdateTypes": ["patch", "minor"],
-      "matchConfidence": ["high", "very high"],
-      "groupName": "npm dependencies (automerge)",
-      "automerge": true
     }
   ]
 }
