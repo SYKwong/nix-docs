@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: update-flake
@@ -28,15 +29,19 @@ jobs:
       - name: Verify flake outputs
         run: nix flake show --all-systems
 
-      - name: Commit and push updates
-        run: |
-          if ! git diff --quiet flake.lock; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add flake.lock
-            git commit -m "chore(deps): update flake.lock"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          else
-            echo "No flake updates detected."
-          fi
+      - name: Create pull request
+        id: cpr
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: chore/update-flake
+          delete-branch: true
+          commit-message: "chore(deps): update flake.lock"
+          title: "chore(deps): update flake.lock"
+          body: "Automated weekly `nix flake update` (verified with `nix flake show --all-systems`)."
+
+      - name: Merge pull request
+        if: steps.cpr.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ steps.cpr.outputs.pull-request-number }}
+        run: gh pr merge "$PR_NUMBER" --squash --delete-branch
